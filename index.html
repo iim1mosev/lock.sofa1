@@ -4,175 +4,205 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#160a12">
-<title>Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0c0a0d">
+<title>M O S E V | لوحة التحكم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf3d69'/%3E%3Cpath d='M16 23.5s-7-4.3-7-9.3C9 11.7 10.8 10 13 10c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.2 0 4 1.7 4 4.2 0 5-7 9.3-7 9.3z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="M O S E V.css">
 <style>
-:root{
-  --bg:#160a12; --bg2:#1c0d16; --surface:#2b1522; --line:#ff6b9d33;
-  --rose:#ff6b9d; --rose-d:#e0457d; --blush:#ffd0e0; --muted:#c79aae; --gold:#f2c6a0;
-  --ok:#7fd8a6; --danger:#ff7a8a;
-  --head:'Aref Ruqaa','Segoe UI',serif;
-  --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-body{
-  margin:0;min-height:100vh;font-family:var(--body);color:var(--blush);line-height:1.7;
-  background:
-    radial-gradient(900px 500px at 85% -10%,#ff6b9d26,transparent 60%),
-    radial-gradient(700px 500px at -10% 110%,#b0306a22,transparent 60%),var(--bg);
-  padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));
-}
-.wrap{max-width:640px;margin:auto}
-h1,h2{font-family:var(--head);font-weight:700;margin:0}
-h1{font-size:1.9rem}
-small,.muted{color:var(--muted);font-size:.8rem}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
 
-input,textarea{
-  width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);
-  background:var(--bg2);color:var(--blush);font:inherit;transition:border-color .2s,box-shadow .2s;
+/* tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.tabs button {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none; height: 42px; padding: 0 12px;
+  border: 0; background: transparent; color: var(--text-2); font-size: 14px; font-weight: 500; transition: color 0.15s;
 }
-input::placeholder,textarea::placeholder{color:#c79aae88}
-input:focus,textarea:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px #ff6b9d26}
-input[type=datetime-local]{color-scheme:dark}
-textarea{resize:none}
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"] { color: var(--text); }
+.tabs button[aria-selected="true"]::after { content: ""; position: absolute; inset-inline: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  padding:13px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-weight:600;color:#fff;
-  background:linear-gradient(135deg,var(--rose),var(--rose-d));
-  box-shadow:0 8px 22px -8px #ff6b9d99;transition:transform .15s,opacity .2s;
+/* lists */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  text-align: start; color: inherit; font: inherit; transition: background 0.15s, border-color 0.15s;
 }
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--muted)}
-.spin{width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-
-/* login */
-#login{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
-.login-card{background:linear-gradient(160deg,#ff6b9d1c,#ff6b9d0a);border:1px solid var(--line);border-radius:24px;padding:28px 22px}
-.login-card p{margin:4px 0 18px;color:var(--muted)}
-.login-card .btn{margin-top:14px}
-.seal{width:54px;height:54px;border-radius:50%;margin-bottom:14px;display:grid;place-items:center;font-size:1.5rem;
-  background:radial-gradient(circle at 30% 30%,#ff9cc0,var(--rose-d));box-shadow:0 6px 18px -4px #ff6b9d99}
-
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.top .btn{width:auto;padding:8px 16px;font-size:.85rem}
+button.row { cursor: pointer; }
+button.row:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.row.card-row { align-items: flex-start; cursor: default; }
+.meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.nm { font-size: 15px; font-weight: 600; }
+.pv { color: var(--text-3); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.card-row .pv { white-space: normal; }
+.when { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.acts .btn { flex: 1; }
+.list .alert { margin-bottom: 4px; }
 
 /* chat */
-.chat{
-  display:flex;flex-direction:column;gap:10px;height:56vh;min-height:320px;overflow-y:auto;
-  padding:14px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;scroll-behavior:smooth;
+.backrow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.backrow h2 { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat {
+  display: flex; flex-direction: column; gap: 8px; height: 56vh; min-height: 320px; max-height: 560px; overflow-y: auto;
+  padding: 14px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  overscroll-behavior: contain;
 }
-.day{align-self:center;font-size:.75rem;color:var(--muted);background:#ffffff0d;padding:2px 12px;border-radius:99px;margin:4px 0}
-.b{max-width:82%;padding:10px 14px 8px;white-space:pre-wrap;word-break:break-word;position:relative}
+.day { align-self: center; margin: 6px 0 2px; padding: 2px 12px; border-radius: var(--r-full); background: var(--surface-3); color: var(--text-3); font-size: 12px; }
+.b { position: relative; max-width: 84%; padding: 10px 14px 8px; word-break: break-word; border-radius: 14px; font-size: 15px; line-height: 1.65; }
 /* RTL: flex-start = right side, flex-end = left side */
-.b.reply{align-self:flex-start;background:#3a2030;border:1px solid #ffffff14;border-radius:18px 18px 4px 18px}
-.b.mine{
-  align-self:flex-end;--mc:var(--rose);border-radius:18px 18px 18px 4px;
-  background:color-mix(in srgb,var(--mc) 20%,var(--bg2));
-  border:1px solid color-mix(in srgb,var(--mc) 50%,transparent);
+.b.reply { align-self: flex-start; background: var(--surface-3); border: 1px solid var(--border-strong); border-bottom-right-radius: 4px; }
+.b.mine {
+  align-self: flex-end; --mc: var(--accent); border-bottom-left-radius: 4px;
+  background: color-mix(in srgb, var(--mc) 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--mc) 45%, transparent);
 }
-.mood-tag{display:block;font-size:.78rem;margin-bottom:2px;color:color-mix(in srgb,var(--mc) 70%,#fff)}
-.quote{display:block;margin-bottom:6px;padding:4px 10px;border-inline-start:3px solid var(--rose);background:#00000026;border-radius:8px;color:var(--muted);font-size:.82rem}
-.foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:.72rem;color:var(--muted)}
-.read{color:var(--ok)}
-.lock{color:var(--gold)}
-.rx{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.rx span{background:#00000033;border:1px solid #ffffff1a;border-radius:99px;padding:0 9px;font-size:.85rem}
-.del{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;cursor:pointer;padding:0 6px;border-radius:8px;margin-inline-start:auto}
-.del:hover{color:var(--danger)}
-.del.sure{background:var(--danger);color:#fff}
-.empty{margin:auto;text-align:center;color:var(--muted)}
-.empty b{display:block;font-size:2.2rem}
-.sk{height:56px;width:70%;border-radius:18px;background:linear-gradient(90deg,#ff6b9d0f,#ff6b9d22,#ff6b9d0f);background-size:200% 100%;animation:sh 1.2s infinite}
-.sk:nth-child(2){align-self:flex-end;width:55%}
-@keyframes sh{to{background-position:-200% 0}}
+.b .txt { white-space: pre-wrap; }
+.mood-tag { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; color: var(--text-2); font-size: 12px; font-weight: 600; }
+.mood-tag::before, .mood .dot { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mc); }
+.quote { display: block; margin-bottom: 6px; padding: 4px 10px; border-inline-start: 2px solid var(--accent); background: rgba(0, 0, 0, 0.25); border-radius: var(--r-sm); color: var(--text-3); font-size: 13px; }
+.foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; color: var(--text-3); font-size: 12px; }
+.foot > span { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.read { color: var(--ok); }
+.lock { color: var(--warn); }
+.rx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.rx span { padding: 0 9px; border: 1px solid var(--border-strong); border-radius: var(--r-full); background: rgba(0, 0, 0, 0.25); font-size: 13px; }
+.del { margin-inline-start: auto; padding: 0 8px; height: 22px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-3); font-size: 12px; }
+.del:hover { color: var(--danger); }
+.del.sure { background: var(--danger); color: #fff; }
 
 /* composer */
-.composer{margin-top:12px;padding:12px;background:linear-gradient(180deg,#34182a,var(--surface));border:1px solid var(--line);border-radius:22px}
-.moods{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.mood{
-  --mc:var(--rose);flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);
-  padding:4px 12px;border-radius:99px;font:inherit;font-size:.82rem;cursor:pointer;transition:all .2s;
+.composer { margin-top: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.moods { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.mood {
+  --mc: var(--accent); display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-full); background: transparent; color: var(--text-2); font-size: 13px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.mood[aria-pressed=true]{color:#fff;border-color:var(--mc);background:color-mix(in srgb,var(--mc) 40%,transparent)}
-.composer textarea{min-height:76px;max-height:200px}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--muted);font-size:.85rem}
-details input{margin-top:8px}
-.send{margin-top:10px}
-.cnt{float:left;margin-top:4px}
+.mood:hover { border-color: var(--border-strong); color: var(--text); }
+.mood .dot { content: ""; display: inline-block; }
+.mood[aria-pressed="true"] { color: var(--text); border-color: var(--mc); background: color-mix(in srgb, var(--mc) 22%, transparent); }
+.composer textarea { min-height: 76px; max-height: 200px; }
+.composer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cnt { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+details summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; color: var(--text-2); font-size: 13px; }
+details summary::-webkit-details-marker { display: none; }
+details summary:hover { color: var(--text); }
+details[open] summary { margin-bottom: 8px; }
+.composer-row details { flex: 1; min-width: 0; }
 
-#pushBtn{transition:background .25s,color .25s,border-color .25s}
-#pushBtn.on{background:#ffffff0d;color:#8d7885;border-color:#ffffff22}
-#pushBtn.off{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;border-color:transparent;animation:pbeat 1.8s ease-out infinite}
-@keyframes pbeat{0%{box-shadow:0 0 0 0 #ff6b9db3}70%{box-shadow:0 0 0 12px #ff6b9d00}100%{box-shadow:0 0 0 0 #ff6b9d00}}
-#toast{
-  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);
-  background:var(--surface);border:1px solid var(--line);padding:12px 20px;border-radius:14px;
-  box-shadow:0 14px 30px -10px #000;opacity:0;pointer-events:none;transition:all .3s;z-index:9;max-width:90vw
+#pushBtn { transition: background 0.15s, border-color 0.15s, color 0.15s; }
+@media (max-width: 479px) {
+  #pushBtn .push-label { display: none; }
+  #pushBtn { padding: 0 9px; }
+  .account-name { max-width: 96px; }
+  .topbar-title, .topbar-sep { display: none; }
 }
-#toast.show{opacity:1;transform:translate(-50%,0)}
-#toast.err{border-color:var(--danger);color:#ffc2c9}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* لوحة الأدمن */
-[hidden]{display:none!important}
-.nav{display:flex;gap:6px;margin-bottom:14px}
-.nav button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;transition:all .2s}
-.nav button[aria-selected=true]{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--rose),var(--rose-d))}
-.cnt-b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold);color:#3a1a10;font-size:.72rem;font-weight:600}
-.cnt-b:empty{display:none}
-.list{display:flex;flex-direction:column;gap:10px}
-.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;text-align:start;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s}
-button.row:hover{border-color:var(--rose)}
-.row.card{cursor:default;align-items:flex-start}
-.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;background:radial-gradient(circle at 30% 30%,#ff9cc0,var(--rose-d))}
-.meta{flex:1;min-width:0;display:flex;flex-direction:column}
-.nm{font-weight:600}
-.pv{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.card .pv{white-space:normal}
-.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.acts .btn{width:auto;flex:1;padding:9px 12px;font-size:.85rem}
-.btn.ok{background:linear-gradient(135deg,#3fae7c,#2c8a60);box-shadow:0 8px 22px -10px #3fae7c99}
-.btn.bad{background:linear-gradient(135deg,#d4506a,#a8334b);box-shadow:0 8px 22px -10px #d4506a99}
-.btn.sure{background:var(--danger);color:#fff;border-color:transparent}
-.backrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.backrow .btn{width:auto;padding:8px 14px;font-size:.85rem}
-.backrow h2{font-size:1.4rem}
-.warn{padding:10px 14px;border:1px solid var(--gold);border-radius:14px;color:var(--gold);font-size:.85rem}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div id="login">
-    <div class="login-card">
-      <div class="seal">💌</div>
-      <h1>أهلاً بيك</h1>
-      <p>سجّل دخول الأدمن علشان تكمل.</p>
-      <input id="em" type="email" placeholder="الإيميل" autocomplete="username" dir="ltr">
-      <input id="pw" type="password" placeholder="الباسورد" autocomplete="current-password" dir="ltr" style="margin-top:10px">
-      <button class="btn" id="loginBtn">دخول</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.8 4.8 0 0 1 8-3.2A4.8 4.8 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+  </defs>
+</svg>
+
+<!-- تسجيل دخول الأدمن -->
+<main class="auth-page" id="login">
+  <div class="auth-wrap">
+    <a class="brand" href="admin.html" aria-label="M O S E V">
+      <span class="brand-mark"><svg class="icon fill" aria-hidden="true"><use href="#i-heart-fill"/></svg></span>
+      <span class="brand-word">M O S E V</span>
+    </a>
+    <div class="card auth-card">
+      <div class="auth-head">
+        <h1>لوحة التحكم</h1>
+        <p>سجّل دخول الأدمن علشان تكمل.</p>
+      </div>
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="field">
+          <label class="label" for="em">الإيميل</label>
+          <input class="input" id="em" type="email" placeholder="الإيميل" autocomplete="username" dir="ltr">
+        </div>
+        <div class="field">
+          <label class="label" for="pw">الباسورد</label>
+          <div class="input-wrap">
+            <input class="input" id="pw" type="password" placeholder="الباسورد" autocomplete="current-password" dir="ltr">
+            <button class="input-action" id="pwEye" type="button" aria-label="إظهار الباسورد"><svg class="icon sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="loginBtn" type="submit">دخول</button>
+      </form>
     </div>
   </div>
+</main>
 
-  <div id="app" hidden>
-    <div class="top">
-      <h1>لوحة التحكم</h1>
-      <div style="display:flex;gap:8px"><button class="btn ghost" id="pushBtn">🔔 إشعارات</button><button class="btn ghost" id="logoutBtn">خروج</button></div>
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="topbar-actions">
+        <a class="brand" href="admin.html" aria-label="M O S E V">
+          <span class="brand-mark"><svg class="icon fill" aria-hidden="true"><use href="#i-heart-fill"/></svg></span>
+          <span class="brand-word">M O S E V</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <span class="topbar-title">لوحة التحكم</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" id="pushBtn" type="button" aria-label="الإشعارات">
+          <svg class="icon sm" id="pushIc" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="push-label" id="pushLbl">الإشعارات</span>
+        </button>
+
+        <div class="account" id="account">
+          <button class="account-btn" id="accountBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="accountMenu">
+            <span class="avatar" id="accAvatar" aria-hidden="true"></span>
+            <span class="account-name" id="accName"></span>
+            <svg class="icon sm" aria-hidden="true"><use href="#i-chev-down"/></svg>
+          </button>
+          <div class="menu" id="accountMenu" role="menu" aria-label="الحساب" hidden>
+            <div class="menu-head">
+              <span class="avatar lg" id="menuAvatar" aria-hidden="true"></span>
+              <div class="menu-meta">
+                <span class="menu-name" id="menuName"></span>
+                <span class="pill accent">مدير</span>
+              </div>
+            </div>
+            <button class="menu-item danger" id="logoutBtn" type="button" role="menuitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <nav class="nav" id="nav">
-      <button data-v="chats" aria-selected="true">💬 المحادثات<span class="cnt-b" id="bChats"></span></button>
-      <button data-v="req" aria-selected="false">⏳ الطلبات<span class="cnt-b" id="bReq"></span></button>
-      <button data-v="ban" aria-selected="false">🚫 المحظورين</button>
+  <main class="wrap">
+    <nav class="tabs" id="nav" role="tablist" aria-label="الأقسام">
+      <button data-v="chats" role="tab" aria-selected="true"><svg class="icon sm" aria-hidden="true"><use href="#i-message"/></svg>المحادثات<span class="badge" id="bChats"></span></button>
+      <button data-v="req" role="tab" aria-selected="false"><svg class="icon sm" aria-hidden="true"><use href="#i-clock"/></svg>الطلبات<span class="badge" id="bReq"></span></button>
+      <button data-v="ban" role="tab" aria-selected="false"><svg class="icon sm" aria-hidden="true"><use href="#i-ban"/></svg>المحظورين</button>
     </nav>
 
     <section id="v-chats"><div class="list" id="chatList"></div></section>
@@ -181,49 +211,54 @@ button.row:hover{border-color:var(--rose)}
 
     <section id="v-chat" hidden>
       <div class="backrow">
-        <button class="btn ghost" id="backBtn">→ رجوع</button>
-        <h2 id="chName" style="flex:1"></h2>
-        <button class="btn ghost" id="chBan" style="color:var(--danger)">🚫 حظر</button>
+        <button class="icon-btn" id="backBtn" type="button" aria-label="رجوع"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <h2 id="chName"></h2>
+        <button class="btn btn-danger btn-sm" id="chBan" type="button"><svg class="icon sm" aria-hidden="true"><use href="#i-ban"/></svg>حظر</button>
       </div>
 
-      <div class="chat" id="chat"></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
 
-      <div class="composer">
-        <div class="moods" id="moods"></div>
-        <textarea id="txt" placeholder="اكتب الرسالة..."></textarea>
-        <small class="cnt" id="cnt">0 حرف</small>
-        <details>
-          <summary>⏳ تتفتح في وقت معين (اختياري)</summary>
-          <input id="unlock" type="datetime-local">
-        </details>
-        <button class="btn send" id="sendBtn">إرسال 💌</button>
+      <div class="card composer">
+        <div class="moods" id="moods" aria-label="مزاج الرسالة"></div>
+        <textarea class="input" id="txt" placeholder="اكتب الرسالة..." aria-label="نص الرسالة"></textarea>
+        <div class="composer-row">
+          <details>
+            <summary><svg class="icon sm" aria-hidden="true"><use href="#i-clock"/></svg>تتفتح في وقت معين (اختياري)</summary>
+            <input class="input" id="unlock" type="datetime-local" aria-label="وقت الفتح">
+          </details>
+          <small class="cnt" id="cnt">0 حرف</small>
+        </div>
+        <button class="btn btn-primary btn-block" id="sendBtn" type="button"></button>
       </div>
     </section>
-  </div>
+  </main>
 </div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const SB_URL = "https://lblzkdbbmgvcscipmvev.supabase.co";
 const SB_KEY = "sb_publishable_x7SR5s3ETJEnhX_Rt013JA_RF2FFTw-";
 
 const MOODS = {
-  miss:    { label: "🥺 شوق",   color: "#ff6b9d" },
-  love:    { label: "❤️ حب",    color: "#e5383b" },
-  sorry:   { label: "🥀 اعتذار", color: "#7a9cc6" },
-  surprise:{ label: "🎁 مفاجأة", color: "#f2c6a0" },
-  joy:     { label: "☀️ فرحة",  color: "#f4b942" },
-  calm:    { label: "🌙 هدوء",  color: "#9b8ae0" }
+  miss:    { label: "شوق",   color: "#ff6b9d" },
+  love:    { label: "حب",    color: "#e5383b" },
+  sorry:   { label: "اعتذار", color: "#7a9cc6" },
+  surprise:{ label: "مفاجأة", color: "#f2c6a0" },
+  joy:     { label: "فرحة",  color: "#f4b942" },
+  calm:    { label: "هدوء",  color: "#9b8ae0" }
 };
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; };
+const ic = (name, cls) => `<svg class="icon ${cls || ""}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const timeFmt = d => new Date(d).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
 const dateFmt = d => new Date(d).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" });
 const fullFmt = d => new Date(d).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
 const arr = x => Array.isArray(x) ? x : [];
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const empty = (icon, text) => `<div class="empty"><span class="empty-icon">${ic(icon, "lg")}</span>${text}</div>`;
+const SEND_LABEL = ic("send", "sm flip") + "إرسال";
 
 let session = null, timer = null, mood = null, first = true, view = "chats", cur = null;
 let DB = { users: [], msgs: [], reps: [], rx: [] };
@@ -231,10 +266,11 @@ try { session = JSON.parse(localStorage.getItem("adm_session")); } catch (e) {}
 
 let toastT;
 function toast(msg, err) {
-  const t = $("toast"); t.textContent = msg; t.className = "show" + (err ? " err" : "");
-  clearTimeout(toastT); toastT = setTimeout(() => t.className = "", err ? 7000 : 2800);
+  const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = "toast", err ? 7000 : 2800);
 }
-function busy(btn, on, label) { btn.disabled = on; btn.innerHTML = on ? '<span class="spin"></span>' : label; }
+function busy(btn, on, label) { btn.disabled = on; btn.innerHTML = on ? '<span class="spinner"></span>' : label; }
+$("sendBtn").innerHTML = SEND_LABEL;
 
 /* ---------- Auth ---------- */
 function saveSession(s) { session = s; try { localStorage.setItem("adm_session", JSON.stringify(s)); } catch (e) {} }
@@ -281,7 +317,7 @@ async function api(path, opts = {}, retry = true) {
 
 function showLogin(msg) {
   try { localStorage.removeItem("adm_session"); } catch (e) {}
-  session = null; clearInterval(timer);
+  session = null; clearInterval(timer); setMenu(false);
   $("app").hidden = true; $("login").hidden = false;
   if (msg) toast(msg, true);
 }
@@ -326,34 +362,34 @@ function renderChats() {
   regs.sort((a, b) => ((last[b.id] || {}).t || Date.parse(b.created_at)) - ((last[a.id] || {}).t || Date.parse(a.created_at)));
 
   const orphans = DB.msgs.filter(m => !m.user_id).length + DB.reps.filter(r => !r.user_id).length;
-  const warn = orphans ? `<div class="warn">فيه ${orphans} رسالة قديمة لسه مش مربوطة بحساب. شغّل ملف الخطوة 2 (02_link_hasnaa.sql) بعد ما حسابها يتسجّل.</div>` : "";
+  const warn = orphans ? `<div class="alert warn">${ic("alert", "sm")}<span>فيه ${orphans} رسالة قديمة لسه مش مربوطة بحساب. شغّل ملف الخطوة 2 (02_link_hasnaa.sql) بعد ما حسابها يتسجّل.</span></div>` : "";
 
   $("chatList").innerHTML = warn + (regs.map(u => {
     const n = DB.reps.filter(r => r.user_id === u.id && Date.parse(r.created_at) > seen(u.id)).length;
     const l = last[u.id];
-    return `<button class="row" data-act="open" data-id="${esc(u.id)}">
-      <span class="av">${esc(u.username.charAt(0).toUpperCase())}</span>
+    return `<button class="row" type="button" data-act="open" data-id="${esc(u.id)}">
+      <span class="avatar md">${esc(u.username.charAt(0).toUpperCase())}</span>
       <span class="meta"><span class="nm">${esc(u.username)}</span><span class="pv">${l ? esc(l.text) : "لسه مفيش رسايل"}</span></span>
-      ${l ? `<small>${timeFmt(l.t)}</small>` : ""}${n ? `<span class="cnt-b">${n}</span>` : ""}</button>`;
-  }).join("") || '<div class="empty"><b>👥</b>مفيش حد معتمد لسه. وافق على أول طلب من تاب الطلبات</div>');
+      ${l ? `<span class="when">${timeFmt(l.t)}</span>` : ""}${n ? `<span class="badge">${n}</span>` : ""}</button>`;
+  }).join("") || empty("users", "مفيش حد معتمد لسه. وافق على أول طلب من تاب الطلبات"));
 }
 
 function renderReq(pend) {
-  $("reqList").innerHTML = pend.map(u => `<div class="row card">
-      <span class="av">${esc(u.username.charAt(0).toUpperCase())}</span>
+  $("reqList").innerHTML = pend.map(u => `<div class="row card-row">
+      <span class="avatar md">${esc(u.username.charAt(0).toUpperCase())}</span>
       <span class="meta"><span class="nm">${esc(u.username)}</span><span class="pv">طلب ${fullFmt(u.created_at)}</span>
-        <span class="acts"><button class="btn ok" data-act="approve" data-id="${esc(u.id)}">✓ موافقة</button>
-        <button class="btn bad" data-act="ban" data-id="${esc(u.id)}">✕ رفض</button></span></span></div>`).join("")
-    || '<div class="empty"><b>✨</b>مفيش طلبات جديدة</div>';
+        <span class="acts"><button class="btn btn-ok btn-sm" type="button" data-act="approve" data-id="${esc(u.id)}">${ic("check", "sm")}موافقة</button>
+        <button class="btn btn-danger btn-sm" type="button" data-act="ban" data-id="${esc(u.id)}">${ic("x", "sm")}رفض</button></span></span></div>`).join("")
+    || empty("sparkle", "مفيش طلبات جديدة");
 }
 
 function renderBan() {
   const b = DB.users.filter(u => u.status === "banned");
-  $("banList").innerHTML = b.map(u => `<div class="row card">
-      <span class="av">${esc(u.username.charAt(0).toUpperCase())}</span>
+  $("banList").innerHTML = b.map(u => `<div class="row card-row">
+      <span class="avatar md">${esc(u.username.charAt(0).toUpperCase())}</span>
       <span class="meta"><span class="nm">${esc(u.username)}</span><span class="pv">${u.reviewed_at ? "اتحظر " + fullFmt(u.reviewed_at) : ""}</span>
-        <span class="acts"><button class="btn ghost" data-act="unban" data-id="${esc(u.id)}">رفع الحظر (يرجع لقائمة الطلبات)</button></span></span></div>`).join("")
-    || '<div class="empty"><b>🕊️</b>مفيش حد محظور</div>';
+        <span class="acts"><button class="btn btn-secondary btn-sm" type="button" data-act="unban" data-id="${esc(u.id)}">رفع الحظر (يرجع لقائمة الطلبات)</button></span></span></div>`).join("")
+    || empty("check", "مفيش حد محظور");
 }
 
 /* ---------- Chat ---------- */
@@ -361,23 +397,23 @@ function bubbleMine(x, rx) {
   const m = MOODS[x.mood];
   const locked = x.unlock_at && new Date(x.unlock_at) > new Date();
   const status = x.read_at
-    ? `<span class="read" title="${fullFmt(x.read_at)}">✓✓ اتقرت ${timeFmt(x.read_at)}</span>`
-    : `<span>✓ اتبعتت</span>`;
+    ? `<span class="read" title="${fullFmt(x.read_at)}">${ic("check-check", "sm")}اتقرت ${timeFmt(x.read_at)}</span>`
+    : `<span>${ic("check", "sm")}اتبعتت</span>`;
   const lock = x.unlock_at
-    ? `<span class="lock">${locked ? "🔒 تتفتح " : "🔓 اتفتحت "}${fullFmt(x.unlock_at)}</span>` : "";
+    ? `<span class="lock">${ic(locked ? "lock" : "unlock", "sm")}${locked ? "تتفتح " : "اتفتحت "}${fullFmt(x.unlock_at)}</span>` : "";
   const chips = rx.length ? `<div class="rx">${rx.map(e => `<span>${esc(e.emoji)}${e.n > 1 ? " " + e.n : ""}</span>`).join("")}</div>` : "";
   return `<div class="b mine" ${m ? `style="--mc:${m.color}"` : ""}>
-    ${m ? `<span class="mood-tag">${m.label}</span>` : ""}${esc(x.text)}${chips}
+    ${m ? `<span class="mood-tag">${m.label}</span>` : ""}<div class="txt">${esc(x.text)}</div>${chips}
     <div class="foot"><span>${timeFmt(x.created_at)}</span>${status}${lock}
-      <button class="del" data-id="${esc(x.id)}">حذف</button></div></div>`;
+      <button class="del" type="button" data-id="${esc(x.id)}">حذف</button></div></div>`;
 }
 
 function bubbleReply(x) {
   return `<div class="b reply">
-    ${x.reply_to_text ? `<span class="quote">↩ ${esc(x.reply_to_text.slice(0, 60))}${x.reply_to_text.length > 60 ? "..." : ""}</span>` : ""}
-    ${esc(x.text)}
+    ${x.reply_to_text ? `<span class="quote">${esc(x.reply_to_text.slice(0, 60))}${x.reply_to_text.length > 60 ? "..." : ""}</span>` : ""}
+    <div class="txt">${esc(x.text)}</div>
     <div class="foot"><span>${timeFmt(x.created_at)}</span>
-      <button class="del" data-kind="replies" data-id="${esc(x.id)}">حذف</button></div></div>`;
+      <button class="del" type="button" data-kind="replies" data-id="${esc(x.id)}">حذف</button></div></div>`;
 }
 
 function renderChat() {
@@ -404,7 +440,7 @@ function renderChat() {
       ? bubbleMine(it.x, Object.entries(rxMap[it.x.id] || {}).map(([emoji, n]) => ({ emoji, n })))
       : bubbleReply(it.x);
   }
-  chat.innerHTML = html || '<div class="empty"><b>💭</b>ابدأ بأول رسالة من تحت</div>';
+  chat.innerHTML = html || empty("message", "ابدأ بأول رسالة من تحت");
   if (first || nearBottom) { chat.scrollTop = chat.scrollHeight; first = false; }
   markSeen(cur);
 }
@@ -445,10 +481,10 @@ async function sendMsg() {
     $("txt").value = ""; $("unlock").value = ""; $("cnt").textContent = "0 حرف"; $("txt").style.height = "auto";
     setMood(null);
     first = true;
-    toast("اتبعتت 💌");
+    toast("اتبعتت");
     load();
   } catch (e) { toast("مفيش اتصال بالنت، جرّب تاني", true); }
-  finally { busy(btn, false, "إرسال 💌"); }
+  finally { busy(btn, false, SEND_LABEL); }
 }
 
 async function del(id, table = "messages") {
@@ -472,17 +508,36 @@ function setMood(k) {
   document.querySelectorAll(".mood").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
 }
 $("moods").innerHTML = Object.entries(MOODS).map(([k, m]) =>
-  `<button type="button" class="mood" data-k="${k}" aria-pressed="false" style="--mc:${m.color}">${m.label}</button>`).join("");
+  `<button type="button" class="mood" data-k="${k}" aria-pressed="false" style="--mc:${m.color}"><span class="dot"></span>${m.label}</button>`).join("");
 $("moods").addEventListener("click", e => {
   const b = e.target.closest(".mood"); if (!b) return;
   setMood(mood === b.dataset.k ? null : b.dataset.k);
 });
 
+/* ---------- Account menu ---------- */
+function setMenu(open) {
+  $("accountMenu").hidden = !open;
+  $("accountBtn").setAttribute("aria-expanded", String(open));
+}
+$("accountBtn").addEventListener("click", e => { e.stopPropagation(); setMenu($("accountMenu").hidden); });
+document.addEventListener("click", e => { if (!$("accountMenu").hidden && !e.target.closest("#account")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+function applyAccount(name) {
+  const n = name || "admin", initial = n.charAt(0).toUpperCase();
+  $("accName").textContent = n; $("accAvatar").textContent = initial;
+  $("menuName").textContent = n; $("menuAvatar").textContent = initial;
+}
+
 /* ---------- Events ---------- */
-$("loginBtn").onclick = login;
+$("loginForm").addEventListener("submit", e => { e.preventDefault(); login(); });
+$("pwEye").onclick = () => {
+  const p = $("pw"), reveal = p.type === "password";
+  p.type = reveal ? "text" : "password";
+  $("pwEye").setAttribute("aria-label", reveal ? "إخفاء الباسورد" : "إظهار الباسورد");
+  $("pwEye").querySelector("use").setAttribute("href", reveal ? "#i-eye-off" : "#i-eye");
+};
 $("logoutBtn").onclick = logout;
 $("sendBtn").onclick = sendMsg;
-["em", "pw"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") login(); }));
 $("txt").addEventListener("input", e => {
   $("cnt").textContent = e.target.value.length + " حرف";
   e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 200) + "px";
@@ -498,14 +553,14 @@ function twoTap(b, label, run) {
   setTimeout(() => { b.classList.remove("sure"); b.innerHTML = old; }, 3000);
 }
 $("chBan").onclick = e => twoTap(e.currentTarget, "تأكيد الحظر؟", async () => {
-  if (await setStatus(cur, "banned", "اتحظر 🚫")) { cur = null; await load(); setView("chats"); }
+  if (await setStatus(cur, "banned", "اتحظر")) { cur = null; await load(); setView("chats"); }
 });
 document.querySelector(".wrap").addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const id = b.dataset.id, act = b.dataset.act;
   if (act === "open") return openChat(id);
-  if (act === "approve") { if (await setStatus(id, "approved", "اتقبل ✅")) load(); }
-  if (act === "ban") twoTap(b, "تأكيد الرفض؟", async () => { if (await setStatus(id, "banned", "اترفض وراح للمحظورين 🚫")) load(); });
+  if (act === "approve") { if (await setStatus(id, "approved", "اتقبل")) load(); }
+  if (act === "ban") twoTap(b, "تأكيد الرفض؟", async () => { if (await setStatus(id, "banned", "اترفض وراح للمحظورين")) load(); });
   if (act === "unban") { if (await setStatus(id, "pending", "اترفع الحظر، رجع لقائمة الطلبات")) load(); }
 });
 $("chat").addEventListener("click", e => {
@@ -545,6 +600,11 @@ function setPushUI(on) {
   const btn = $("pushBtn");
   btn.classList.toggle("on", on);
   btn.classList.toggle("off", !on);
+  btn.classList.toggle("btn-secondary", on);
+  btn.classList.toggle("btn-primary", !on);
+  $("pushIc").querySelector("use").setAttribute("href", on ? "#i-bell" : "#i-bell-off");
+  $("pushLbl").textContent = on ? "الإشعارات مفعّلة" : "تفعيل الإشعارات";
+  btn.setAttribute("aria-label", on ? "إيقاف الإشعارات" : "تفعيل الإشعارات");
   btn.title = on ? "الإشعارات شغّالة (اضغط لإطفائها)" : "الإشعارات مطفية (اضغط لتشغيلها)";
 }
 
@@ -570,13 +630,13 @@ async function setupAdminPush() {
         const sub = reg && await reg.pushManager.getSubscription();
         if (sub) await sub.unsubscribe();
         setPushUI(false);
-        toast("اتطفت الإشعارات 🔕");
+        toast("اتطفت الإشعارات");
       } else {
         if (await Notification.requestPermission() !== "granted") return toast("لازم تسمح بالإشعارات", true);
         const r = await pushSubscribe("admin", adminPost);
         if (!r.ok) throw new Error("DB " + r.status + " " + (await r.text()).slice(0, 100));
         setPushUI(true);
-        toast("تم تفعيل الإشعارات 🔔");
+        toast("تم تفعيل الإشعارات");
       }
     } catch (e) {
       console.error(e);
@@ -591,12 +651,13 @@ async function init() {
   if (!session) return;
   const uid = uidOf(session.access_token);
   try {
-    const r = await api("profiles?select=is_admin&id=eq." + encodeURIComponent(uid));
+    const r = await api("profiles?select=is_admin,username&id=eq." + encodeURIComponent(uid));
     const rows = r.ok ? arr(await r.json()) : [];
     if (!rows[0] || !rows[0].is_admin) return showLogin("الحساب ده مش أدمن");
+    applyAccount(rows[0].username);
   } catch (e) { return toast("مفيش اتصال بالنت، جرّب تاني", true); }
   $("login").hidden = true; $("app").hidden = false;
-  $("chatList").innerHTML = '<div class="sk"></div><div class="sk"></div>';
+  $("chatList").innerHTML = '<div class="skeleton" style="height:64px"></div><div class="skeleton" style="height:64px"></div><div class="skeleton" style="height:64px"></div>';
   setupAdminPush();
   setView("chats");
   load();
